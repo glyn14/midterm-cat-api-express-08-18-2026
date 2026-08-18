@@ -1,0 +1,184 @@
+/* ---------- General ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+
+    /* Soft cat-themed background */
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.8), transparent 25%),
+        radial-gradient(circle at 85% 80%, rgba(255, 255, 255, 0.6), transparent 25%),
+        linear-gradient(135deg, #f7e8df, #e9dff5);
+
+    color: #333;
+}
+
+
+/* ---------- Main Container ---------- */
+
+.container {
+    width: 90%;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+
+/* ---------- Title ---------- */
+
+h1 {
+    font-size: 42px;
+    color: #3d3349;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+}
+
+.container > p {
+    font-size: 17px;
+    color: #6c6373;
+    margin-bottom: 30px;
+}
+
+
+/* ---------- Cat Card ---------- */
+
+.cat-box {
+    position: relative;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    padding: 22px;
+    margin: 20px auto 28px;
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 22px;
+
+    box-shadow:
+        0 15px 35px rgba(70, 50, 80, 0.15);
+
+    backdrop-filter: blur(10px);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.cat-box:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 20px 45px rgba(70, 50, 80, 0.2);
+}
+
+
+/* ---------- Cat Image ---------- */
+
+.cat-box img {
+    display: block;
+
+    width: 100%;
+    max-width: 520px;
+    height: 430px;
+
+    margin: auto;
+
+    object-fit: cover;
+
+    border-radius: 15px;
+
+    background-color: #eee;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ---------- Button ---------- */
+
+button {
+    background: #6d557c;
+    color: white;
+
+    padding: 13px 25px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    border: none;
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 6px 15px rgba(109, 85, 124, 0.25);
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+button:hover {
+    background: #594466;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 9px 20px rgba(109, 85, 124, 0.35);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+
+/* ---------- API Text ---------- */
+
+.api-text {
+    margin-top: 25px !important;
+
+    font-size: 13px !important;
+
+    color: #8c8291 !important;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 35px 15px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .container > p {
+        font-size: 15px;
+    }
+
+    .cat-box {
+        padding: 14px;
+        border-radius: 17px;
+    }
+
+    .cat-box img {
+        height: 350px;
+        border-radius: 12px;
+    }
+
+    button {
+        width: 100%;
+    }
+}

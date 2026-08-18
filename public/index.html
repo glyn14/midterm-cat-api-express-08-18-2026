@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Random Cat Generator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Random Cat Generator</h1>
+
+        <p>
+            Click the button to get a random cat image
+            using a free third-party API.
+        </p>
+
+        <div class="cat-box">
+            <img id="catImage" alt="Random Cat">
+        </div>
+
+        <button id="catButton">
+            Show Another Cat
+        </button>
+
+        <p class="api-text">
+            Powered by CATAAS API
+        </p>
+
+    </div>
+
+    <script>
+        const catImage = document.getElementById('catImage');
+        const catButton = document.getElementById('catButton');
+
+        async function getCat() {
+            try {
+                const response = await fetch('/api/cat');
+                const data = await response.json();
+
+                catImage.src = data.image;
+            } catch (error) {
+                console.log('Error loading cat:', error);
+            }
+        }
+
+        catButton.addEventListener('click', getCat);
+
+        getCat();
+    </script>
+
+</body>
+
+</html>
